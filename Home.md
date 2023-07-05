@@ -1,19 +1,4 @@
-Welcome to the macOSLAPS wiki!
-
-[![Latest-Version](https://img.shields.io/badge/Latest_Version-2.2.2-green)](https://github.com/PezzaD84/macOSLAPS/releases) ![macOS-Versions](https://img.shields.io/badge/macOS-11+-blue) ![Script-Language](https://img.shields.io/badge/Coding_Language-Bash-blue) [![Powered-by](https://img.shields.io/badge/Powered_by-SwiftDialog-red)](https://github.com/bartreardon/swiftDialog)
-
 # macOSLAPS
-
-
-**Sections**
->- [Initial Setup](https://github.com/PezzaD84/macOSLAPS#setup)
->- [Decoder App Setup](https://github.com/PezzaD84/macOSLAPS#decoder-self-service-app)
->- [Inventory View](https://github.com/PezzaD84/macOSLAPS#computer-inventory-display)
->- [Addtional Extension Attributes](https://github.com/PezzaD84/macOSLAPS#Additional-Extension-Attributes)
->- [Slack Intergration](https://github.com/PezzaD84/macOSLAPS#slack-integration)
->- [Troubleshooting](https://github.com/PezzaD84/macOSLAPS#Troubleshooting)
-<br>
-<br>
 
 ---
 LAPS solution for macOS managed with Jamf
