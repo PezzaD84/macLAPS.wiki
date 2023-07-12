@@ -5,36 +5,32 @@ Create an Extension Attribute to store the encoded password in the Device invent
 
 <img width="627" alt="Screenshot 2022-02-02 at 15 53 38" src="https://user-images.githubusercontent.com/89595349/152189069-0c40f763-a409-4e59-9f77-efcddcbfe2ab.png">
 
-Repeat this process for the encoded secret calling it "LAPS Secret" and password reset called "LAPS Reset Password". You will end up with 3 Extension attributes.
+Repeat this process for the encoded secret calling it "LAPS Secret". You will end up with 2 Extension attributes.
 
-![Screenshot 2022-11-29 at 09 41 02](https://user-images.githubusercontent.com/89595349/204494276-47121ac0-c28e-4ae1-92b3-dee0a891e7de.png)
+![Screenshot 2023-07-12 at 12 14 15](https://github.com/PezzaD84/macOSLAPS/assets/89595349/35833db3-8d04-4b0e-a789-f0829b48367d)
 
 Upload both Scripts from the git repositry to your Jamf instance and give them a name to go with their function.
 
-<img width="433" alt="Screenshot 2022-02-01 at 10 58 15" src="https://user-images.githubusercontent.com/89595349/151956472-a2c3e199-48a4-489b-a020-a3a0c7a578e7.png">
+![Screenshot 2023-07-12 at 12 16 26](https://github.com/PezzaD84/macOSLAPS/assets/89595349/52d149a6-b83b-474a-b639-9b7e1ef9992a)
 
 Upload the LAPS pkg file to your JAMF Instance.
-
-<img width="372" alt="Screenshot 2022-09-28 at 16 23 09" src="https://user-images.githubusercontent.com/89595349/204495051-6f836e57-3571-4eff-bfd3-9fa011685627.png">
 
 Set the parameters in each script and name each $ function to what it does. (each function can be found in the script header)
 
 Creation and password cycle script
 
-<img width="853" alt="Screenshot 2022-09-28 at 16 15 05" src="https://user-images.githubusercontent.com/89595349/192817682-9e6c43b1-3630-4e39-810e-3037e0534af8.png">
+![Screenshot 2023-07-12 at 12 09 19](https://github.com/PezzaD84/macOSLAPS/assets/89595349/23c62186-17e1-48a7-8677-2f8e8f931d61)
 
 Decoder script
 
-<img width="860" alt="Screenshot 2022-09-28 at 16 16 25" src="https://user-images.githubusercontent.com/89595349/192817875-02d04ec0-0945-4568-87f8-61c0e0153fe2.png">
+![Screenshot 2023-07-12 at 12 09 48](https://github.com/PezzaD84/macOSLAPS/assets/89595349/91fbbbc7-d53c-4965-9105-142f2702fa8d)
 
-
-Create 4 policies.
+Create 3 policies.
 - One for Creating the admin and cycling the password. Create this with a trigger of "Ongoing" and a custom trigger "CreateLAPS". Add the Script and pkg.
 - One for Running the LAPS Script Monthly using the custom trigger of the previous policy. Enable the "Files and Processes" Payload and then in the "Execute command" option enter "jamf policy -event CreateLAPS"
 - One for the self service Decoder app.
-- One for cycling the password once its viewed.
 
-![Screenshot 2022-11-29 at 09 46 54](https://user-images.githubusercontent.com/89595349/204496107-98058cd2-a86f-4116-b570-8e036b9d7ef1.png)
+![Screenshot 2023-07-12 at 12 10 53](https://github.com/PezzaD84/macOSLAPS/assets/89595349/e5d037cd-330e-4e82-b29e-d41a1cbc6633)
 
 _Please note that setting up the main policy in this way with a custom trigger, requires the trigger to be added to a provisioning workflow such as DEP Notify or SwiftDialog, where a script will call this custom trigger to run the policy. If you do not use these types of provisioning workflows then you can set this to trigger at enrollment or check-in. Just be carful that if set to run at check-in this will run the policy and cycle the LAPS account at every check-in._
 
@@ -43,21 +39,17 @@ In each policy set the script functions with your credentials and URL.
 
 Creation and password cycle script
 
-<img width="770" alt="Screenshot 2022-09-28 at 16 25 26" src="https://user-images.githubusercontent.com/89595349/192820654-4929ebd1-0b39-4890-8593-4e27c105c3e2.png">
+![Screenshot 2023-07-12 at 12 11 33](https://github.com/PezzaD84/macOSLAPS/assets/89595349/decafe9a-f60a-4f25-a4fd-63ce07ec9a21)
 
 Decoder script
 
-<img width="764" alt="Screenshot 2022-09-28 at 16 28 10" src="https://user-images.githubusercontent.com/89595349/192820995-5650be3d-1d32-43b1-8941-525f96d56612.png">
+![Screenshot 2023-07-12 at 12 11 59](https://github.com/PezzaD84/macOSLAPS/assets/89595349/1b27d30b-39db-430c-88b4-f15815f18aeb)
 
 Make sure the Decoder script is set as a self service app. You can upload your own Icon and name it how you wish.
 
-<img width="605" alt="Screenshot 2022-02-01 at 09 41 33" src="https://user-images.githubusercontent.com/89595349/151957228-d8765197-cfb8-49e4-98e7-79688d3fde8f.png">
+![Screenshot 2023-07-12 at 12 12 20](https://github.com/PezzaD84/macOSLAPS/assets/89595349/6a227492-80bb-4c2f-89a4-1bea6a52e400)
 
-Create a smart Group called "LAPS Reset Password" and set the criteria as below. Scope the "Reset Password" Policy to ONLY this group.
 
-![Screenshot 2022-11-29 at 09 51 53](https://user-images.githubusercontent.com/89595349/204496891-59437751-94f8-470c-b520-deaf1324d7af.png)
-<br>
-<br>
 <br>
 <br>
 
@@ -68,11 +60,11 @@ The decoder self service policy can be scoped to your Engineers so they can view
 
 The app works as follows:
 
-Enter the device name of which you require the local admin password for
+Enter the device name and reason of which you require the local admin password for
 
-<img width="727" alt="Screenshot 2022-09-28 at 16 31 52 copy" src="https://user-images.githubusercontent.com/89595349/204497692-63c50604-7d21-4e00-a213-fe4b609b0632.png">
+![Screenshot 2023-07-12 at 10 46 43](https://github.com/PezzaD84/macOSLAPS/assets/89595349/d852dd75-ed01-412b-ab17-b14fb1c7789d)
 
-The engineer will then be presented with the password which will disapear after 10seconds
+The engineer will then be presented with the password which will disappear after 10seconds
 
 <img width="727" alt="Screenshot 2022-09-28 at 16 32 05 copy" src="https://user-images.githubusercontent.com/89595349/204497771-623d1a81-65f7-41b2-8688-846d5b1b2487.png">
 <br>
@@ -85,7 +77,8 @@ The engineer will then be presented with the password which will disapear after 
 
 If all is working ok then in the computer inventory record you should see the Extension attributes populated as below. Please note, none of these are the local admin passwords and will not do anything if just copied and pasted.
 
-![Screenshot 2022-11-29 at 10 08 04](https://user-images.githubusercontent.com/89595349/204500891-def63602-61d4-452d-9232-d179d0bb52fb.png)
+![Screenshot 2023-07-12 at 12 14 34](https://github.com/PezzaD84/macOSLAPS/assets/89595349/7a46893c-cd19-4b9d-b856-7b3b6801e473)
+
 <br>
 <br>
 <br>
