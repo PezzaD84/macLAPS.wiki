@@ -13,7 +13,7 @@ Upload both Scripts from the git repositry to your Jamf instance and give them a
 
 ![Screenshot 2023-07-12 at 12 16 26](https://github.com/PezzaD84/macOSLAPS/assets/89595349/52d149a6-b83b-474a-b639-9b7e1ef9992a)
 
-Upload the LAPS pkg file to your JAMF Instance.
+Upload the LAPS Branding pkg file to your JAMF Instance.
 
 Set the parameters in each script and name each $ function to what it does. (each function can be found in the script header)
 
@@ -64,7 +64,7 @@ Enter the device name and reason of which you require the local admin password f
 
 ![Screenshot 2023-07-12 at 10 46 43](https://github.com/PezzaD84/macOSLAPS/assets/89595349/d852dd75-ed01-412b-ab17-b14fb1c7789d)
 
-The engineer will then be presented with the password which will disappear after 10seconds
+The engineer will then be presented with the password which will disappear after 10seconds. The password is automatically copied to clipboard.
 
 <img width="727" alt="Screenshot 2022-09-28 at 16 32 05 copy" src="https://user-images.githubusercontent.com/89595349/204497771-623d1a81-65f7-41b2-8688-846d5b1b2487.png">
 <br>
