@@ -160,3 +160,7 @@ Authentication for node /Local/Default failed. (-14090, eDSAuthFailed)
 
 This could be a number of issues, for example, the encoded credentials are incorrect or for some reason they did not escrow to Jamf and have been overwritten with an incorrect password.<br>In this case it is recommended to reset the existing LAPS configuration using the reset script here [LAPS Reset Script](https://github.com/PezzaD84/macOSLAPS/blob/main/LAPS%20Reset%20Script) (Please make sure you check the script header to know what JAMF Variables need filling out.)
 
+### Password validation failed
+If you see this issue in the JAMF Logs or in the local log this is due to the existing password and new password becoming out of sync with the extension attributes. This can happen if the new encoded credentials are not uploaded to JAMF for any reason. This results in the LAPS script trying to unlock the LAPS account with incorrect credentials and failing.
+
+The resolution for this is to simply run the setup again as there are error checking steps to clean up these issues and get you back on track.
