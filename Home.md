@@ -13,17 +13,17 @@ Upload both Scripts from the git repositry to your Jamf instance and give them a
 
 ![Screenshot 2023-07-12 at 12 16 26](https://github.com/PezzaD84/macOSLAPS/assets/89595349/52d149a6-b83b-474a-b639-9b7e1ef9992a)
 
-Upload the LAPS Branding pkg file to your JAMF Instance.
+Upload the LAPS Branding pkg file to your JAMF Instance. (This step is no longer required since v2.3)
 
 Set the parameters in each script and name each $ function to what it does. (each function can be found in the script header)
 
 Creation and password cycle script
 
-![Screenshot 2023-07-12 at 12 09 19](https://github.com/PezzaD84/macOSLAPS/assets/89595349/23c62186-17e1-48a7-8677-2f8e8f931d61)
+![Screenshot 2023-10-03 at 10 19 42](https://github.com/PezzaD84/macOSLAPS/assets/89595349/ba3dbcc9-9189-438e-adcd-7f7cc1f301e2)
 
 Decoder script
 
-![Screenshot 2023-07-12 at 12 09 48](https://github.com/PezzaD84/macOSLAPS/assets/89595349/91fbbbc7-d53c-4965-9105-142f2702fa8d)
+![Screenshot 2023-10-03 at 10 19 00](https://github.com/PezzaD84/macOSLAPS/assets/89595349/6cecd3b0-9b89-4026-b21c-175d04ca6cfa)
 
 Create 3 policies.
 - One for Creating the admin and cycling the password. Create this with a trigger of "Ongoing" and a custom trigger "CreateLAPS". Add the Script and pkg.
@@ -39,11 +39,11 @@ In each policy set the script functions with your credentials and URL.
 
 Creation and password cycle script
 
-![Screenshot 2023-07-12 at 12 11 33](https://github.com/PezzaD84/macOSLAPS/assets/89595349/decafe9a-f60a-4f25-a4fd-63ce07ec9a21)
+![Screenshot 2023-10-03 at 10 12 54](https://github.com/PezzaD84/macOSLAPS/assets/89595349/62f51550-90cc-4cc1-85b4-992eeb64eded)
 
 Decoder script
 
-![Screenshot 2023-07-12 at 12 11 59](https://github.com/PezzaD84/macOSLAPS/assets/89595349/1b27d30b-39db-430c-88b4-f15815f18aeb)
+![Screenshot 2023-10-03 at 10 13 39](https://github.com/PezzaD84/macOSLAPS/assets/89595349/898b2e69-6c3d-4752-a8cf-b9c4c1589893)
 
 Make sure the Decoder script is set as a self service app. You can upload your own Icon and name it how you wish.
 
@@ -60,9 +60,9 @@ The decoder self service policy can be scoped to your Engineers so they can view
 
 The app works as follows:
 
-Enter the device name and reason of which you require the local admin password for
+Enter the device name or Serial number and a reason as to why you require the local admin password
 
-![Screenshot 2023-07-12 at 10 46 43](https://github.com/PezzaD84/macOSLAPS/assets/89595349/d852dd75-ed01-412b-ab17-b14fb1c7789d)
+![Screenshot 2023-10-03 at 10 28 02](https://github.com/PezzaD84/macOSLAPS/assets/89595349/213d4042-d141-4e8d-b383-87871d712d1f)
 
 The engineer will then be presented with the password which will disappear after 10seconds. The password is automatically copied to clipboard.
 
@@ -135,6 +135,24 @@ Policy configuration
 If everything is configured correctly you should see the follow notifications in your chosen Slack channel.
 
 <img width="675" alt="Screenshot 2023-01-24 at 15 30 12" src="https://user-images.githubusercontent.com/89595349/216022860-01f53217-d198-45ce-be71-8ee117657ca7.png">
+<br>
+<br>
+<br>
+<br>
+
+---
+# Teams integration
+
+The LAPS Script includes a feature to push notifications to a Teams Channel by using a webhook. To enable these features you will need to follow this guide to create a WebHook for you chosen Teams Channel which you can find [here](https://learn.microsoft.com/en-us/microsoftteams/platform/webhooks-and-connectors/how-to/add-incoming-webhook?tabs=dotnet) by following the step by step guide.
+
+Once the connection is created make a note of the webhook URL as you will need to use this in a Jamf variable.
+
+You will need to add a few extra details to your scripts. Which you can find in the screenshots in the initial setup guide.
+
+If everything is configured correctly you should see the follow notifications in your chosen Teams channel.
+
+<img width="703" alt="Screenshot 2023-10-02 at 11 46 50" src="https://github.com/PezzaD84/macOSLAPS/assets/89595349/c5eca0fe-d9be-4b34-b0bb-4851dc3481c4">
+<img width="569" alt="Screenshot 2023-10-02 at 15 02 01" src="https://github.com/PezzaD84/macOSLAPS/assets/89595349/eaf461e0-3e91-4dee-bcb1-0cc5f66f0ad8">
 <br>
 <br>
 <br>
