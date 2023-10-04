@@ -35,7 +35,7 @@ Create 3 policies.
 _Please note that setting up the main policy in this way with a custom trigger, requires the trigger to be added to a provisioning workflow such as DEP Notify or SwiftDialog, where a script will call this custom trigger to run the policy. If you do not use these types of provisioning workflows then you can set this to trigger at enrollment or check-in. Just be carful that if set to run at check-in this will run the policy and cycle the LAPS account at every check-in._
 
 
-In each policy set the script functions with your credentials and URL.
+In each policy set the script functions with your credentials and URL. **Please note that the JAMF URL should have no trailing / at the end.**
 
 Creation and password cycle script
 
