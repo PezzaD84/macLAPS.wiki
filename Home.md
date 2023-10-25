@@ -13,7 +13,7 @@ Upload both Scripts from the git repositry to your Jamf instance and give them a
 
 ![Screenshot 2023-07-12 at 12 16 26](https://github.com/PezzaD84/macOSLAPS/assets/89595349/52d149a6-b83b-474a-b639-9b7e1ef9992a)
 
-Upload the LAPS Branding pkg file to your JAMF Instance. (This step is no longer required since v2.3)
+_Upload the LAPS Branding pkg file to your JAMF Instance_. **(This step is no longer required since v2.3)**
 
 Set the parameters in each script and name each $ function to what it does. (each function can be found in the script header)
 
@@ -26,7 +26,7 @@ Decoder script
 ![Screenshot 2023-10-03 at 10 19 00](https://github.com/PezzaD84/macOSLAPS/assets/89595349/6cecd3b0-9b89-4026-b21c-175d04ca6cfa)
 
 Create 3 policies.
-- One for Creating the admin and cycling the password. Create this with a trigger of "Ongoing" and a custom trigger "CreateLAPS". Add the Script and pkg.
+- One for Creating the admin and cycling the password. Create this with a trigger of "Ongoing" and a custom trigger "CreateLAPS". Add the Script and _pkg_. **(PKG no longer required in v2.3)**
 - One for Running the LAPS Script Monthly using the custom trigger of the previous policy. Enable the "Files and Processes" Payload and then in the "Execute command" option enter "jamf policy -event CreateLAPS"
 - One for the self service Decoder app.
 
