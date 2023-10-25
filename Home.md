@@ -27,7 +27,7 @@ Decoder script
 
 Create 3 policies.
 - One for Creating the admin and cycling the password. Create this with a trigger of "Ongoing" and a custom trigger "CreateLAPS". Add the Script and _pkg_. **(PKG no longer required in v2.3)**
-- One for Running the LAPS Script Monthly using the custom trigger of the previous policy. Enable the "Files and Processes" Payload and then in the "Execute command" option enter "jamf policy -event CreateLAPS"
+- One for Running the LAPS Script Daily, Weekly or Monthly _(Example is Monthly)_ using the custom trigger of the previous policy. Enable the "Files and Processes" Payload and then in the "Execute command" option enter "jamf policy -event CreateLAPS"
 - One for the self service Decoder app.
 
 ![Screenshot 2023-07-12 at 12 10 53](https://github.com/PezzaD84/macOSLAPS/assets/89595349/e5d037cd-330e-4e82-b29e-d41a1cbc6633)
