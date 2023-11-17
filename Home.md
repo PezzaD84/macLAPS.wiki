@@ -1,6 +1,19 @@
 ---
-# Setup
+# Configuration
+<br>
 
+## API Account Creation
+
+In JAMF Create a new standard user and give it the following permissions as a minimum.<br>
+**API Intergrations**: Create,Read,Update<br>
+**Computer Extension Attributes**: Create,Read,Update<br>
+**Computers**: Create,Read,Update<br>
+**User Extension Attributes**: Create,Read,Update<br>
+**Users**: Create,Read,Update<br>
+
+Once the account has been created use the script [here](https://github.com/PezzaD84/macLAPS/blob/main/Encode%20API%20Credentials) to encode your API account for use with the JAMF API Bearer token.
+
+## Script Config
 Create an Extension Attribute to store the encoded password in the Device inventory. Name this extension attribute "LAPS CryptKey".
 
 <img width="627" alt="Screenshot 2022-02-02 at 15 53 38" src="https://user-images.githubusercontent.com/89595349/152189069-0c40f763-a409-4e59-9f77-efcddcbfe2ab.png">
@@ -25,6 +38,7 @@ Decoder script
 
 ![Screenshot 2023-10-03 at 10 19 00](https://github.com/PezzaD84/macOSLAPS/assets/89595349/6cecd3b0-9b89-4026-b21c-175d04ca6cfa)
 
+## Policy Config
 Create 3 policies.
 - One for Creating the admin and cycling the password. Create this with a trigger of "Ongoing" and a custom trigger "CreateLAPS". Add the Script and _pkg_. **(PKG no longer required in v2.3)**
 - One for Running the LAPS Script Daily, Weekly or Monthly _(Example is Monthly)_ using the custom trigger of the previous policy. Enable the "Files and Processes" Payload and then in the "Execute command" option enter "jamf policy -event CreateLAPS"
@@ -54,7 +68,7 @@ Make sure the Decoder script is set as a self service app. You can upload your o
 <br>
 
 ---
-# Decoder Self Service App
+## Decoder Self Service App
 
 The decoder self service policy can be scoped to your Engineers so they can view the local admin password.
 
@@ -73,7 +87,7 @@ The engineer will then be presented with the password which will disappear after
 <br>
 
 ---
-# Computer Inventory Display
+## Computer Inventory Display
 
 If all is working ok then in the computer inventory record you should see the Extension attributes populated as below. Please note, none of these are the local admin passwords and will not do anything if just copied and pasted.
 
@@ -85,7 +99,7 @@ If all is working ok then in the computer inventory record you should see the Ex
 <br>
 
 ---
-# Additional Extension Attributes
+## Additional Extension Attributes
 
 There are additional extension attributes which can display more information in JAMF. These Extension attributes display the Creation date, the last Cycled date and the last date and time the password was decoded and viewed.
 <br>
