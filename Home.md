@@ -13,8 +13,8 @@ In JAMF Create a new standard user and give it the following permissions as a mi
 
 Once the account has been created use the script [here](https://github.com/PezzaD84/macLAPS/blob/main/Encode%20API%20Credentials) to encode your API account for use with the JAMF API Bearer token.
 
-## Script Config
-Create an Extension Attribute to store the encoded password in the Device inventory. Name this extension attribute "LAPS CryptKey".
+## Extension Attribute Config
+Create an Extension Attribute to store the encoded password in the Computer Management inventory. Name this extension attribute "LAPS CryptKey".
 
 <img width="627" alt="Screenshot 2022-02-02 at 15 53 38" src="https://user-images.githubusercontent.com/89595349/152189069-0c40f763-a409-4e59-9f77-efcddcbfe2ab.png">
 
@@ -22,7 +22,9 @@ Repeat this process for the encoded secret calling it "LAPS Secret". You will en
 
 ![Screenshot 2023-07-12 at 12 14 15](https://github.com/PezzaD84/macOSLAPS/assets/89595349/35833db3-8d04-4b0e-a789-f0829b48367d)
 
-Upload both Scripts from the git repositry to your Jamf instance and give them a name to go with their function.
+## Script Config
+
+Upload both Scripts from the git repository to your Jamf instance and give them a name to go with their function.
 
 ![Screenshot 2023-07-12 at 12 16 26](https://github.com/PezzaD84/macOSLAPS/assets/89595349/52d149a6-b83b-474a-b639-9b7e1ef9992a)
 
