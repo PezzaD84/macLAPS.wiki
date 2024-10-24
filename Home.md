@@ -118,7 +118,7 @@ The extension attributes can be found [here](https://github.com/PezzaD84/macOSLA
 ---
 # Slack integration
 
-The LAPS Script includes a feature to push notifications to a Slack Channel by using a webhook. To enable these features you will need to create a new app in your slack tenent which you can do [here](https://slack.com/intl/en-gb/help/articles/115005265063-Incoming-webhooks-for-Slack) by following the step by step guide.
+The LAPS Script includes a feature to push notifications to a Slack Channel by using a webhook. To enable these features you will need to create a new app in your slack tenent which you can do [here](https://api.slack.com/messaging/webhooks) by following the step by step guide.
 
 Once the app is created make a note of the webhook URL as you will need to use this in a Jamf variable.
 
